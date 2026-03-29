@@ -1,0 +1,90 @@
+// Starter JSON verileri
+const casalar = {
+    kilowatt: {
+        name: "Kilowatt Case",
+        price: 8,
+        skins: [
+            {name:"Glock-18 | Block-18",rarity:"mor",price:3,image:"images/glock18_block18.png"},
+            {name:"AK-47 | Inheritance",rarity:"pembe",price:65,image:"images/ak47_inheritance.png"},
+            {name:"AWP | Chrome Cannon",rarity:"kirmizi",price:80,image:"images/awp_chrome_cannon.png"},
+            {name:"Dual Berettas | Hideout",rarity:"mavi",price:1.2,image:"images/dual_berettas_hideout.png"},
+            {name:"Nova | Dark Sigil",rarity:"mavi",price:1.5,image:"images/nova_dark_sigil.png"}
+        ]
+    },
+    devrim: {
+        name: "Devrim Kasası",
+        price: 5,
+        skins: [
+            {name:"M4A4 | Desolate",rarity:"mor",price:4,image:"images/m4a4_desolate.png"},
+            {name:"USP-S | Guardian",rarity:"mavi",price:1.5,image:"images/usp_guardian.png"}
+        ]
+    },
+    ruyalar: {
+        name: "Rüyalar ve Kabuslar",
+        price: 6,
+        skins: [
+            {name:"AWP | Dreamcatcher",rarity:"pembe",price:60,image:"images/awp_dreamcatcher.png"},
+            {name:"P90 | Nightmare",rarity:"mavi",price:2,image:"images/p90_nightmare.png"}
+        ]
+    },
+    yilan: {
+        name: "Yılan Kasası",
+        price: 4,
+        skins: [
+            {name:"AK-47 | Venom",rarity:"pembe",price:55,image:"images/ak47_venom.png"},
+            {name:"Glock-18 | Snakebite",rarity:"mavi",price:1.8,image:"images/glock18_snakebite.png"}
+        ]
+    }
+};
+
+let kasaData = casalar["kilowatt"];
+let envanter = [];
+
+// Kasa seçme
+function loadCase(kasaKey){
+    kasaData = casalar[kasaKey];
+    gosterIcerik();
+}
+
+// Kasa içeriğini göster
+function gosterIcerik(){
+    let div = document.getElementById("icerik");
+    div.innerHTML = `<h3>${kasaData.name} İçindekiler:</h3>`;
+    kasaData.skins.forEach(i=>{
+        let e = document.createElement("div");
+        e.className = "item " + i.rarity;
+        e.innerText = i.name + " ($" + i.price + ")";
+        div.appendChild(e);
+    });
+}
+
+// Kasa aç
+function kasaAc(){
+    let r = Math.floor(Math.random() * kasaData.skins.length);
+    let item = kasaData.skins[r];
+    document.getElementById("sonuc").innerHTML = `
+        <div class="kart ${item.rarity}">
+            <img src="${item.image}" width="100%"><br>
+            ${item.name}<br>💰 $${item.price}
+        </div>`;
+    envanter.push(item);
+    envGoster();
+}
+
+// Envanteri göster
+function envGoster(){
+    let d = document.getElementById("envanter");
+    d.innerHTML = "";
+    envanter.forEach((i,idx)=>{
+        let el = document.createElement("div");
+        el.className = "item " + i.rarity;
+        el.innerHTML = `${i.name} $${i.price} <button onclick="sat(${idx})">Sat</button>`;
+        d.appendChild(el);
+    });
+}
+
+// Satma
+function sat(i){
+    envanter.splice(i,1);
+    envGoster();
+}

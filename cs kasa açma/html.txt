@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>CS2 Kasa Oyunu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>CS2 Kasa Açma Oyunu</h1>
+
+<label for="kasaSec">Kasa Seç:</label>
+<select id="kasaSec" onchange="loadCase(this.value)">
+    <option value="kilowatt">Kilowatt Case</option>
+    <option value="devrim">Devrim Kasası</option>
+    <option value="ruyalar">Rüyalar ve Kabuslar</option>
+    <option value="yilan">Yılan Kasası</option>
+</select>
+
+<div id="icerik"></div>
+
+<button onclick="kasaAc()">Kasa Aç!</button>
+
+<div id="sonuc"></div>
+
+<h2>Envanter</h2>
+<div id="envanter"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
